@@ -1,0 +1,38 @@
+#include <iostream>
+#include <iomanip> // Required for fixed and setprecision
+
+using namespace std;
+
+int main() {
+    // Constants for the Oreo facts
+    const int COOKIES_PER_SERVING = 5;
+    const int CALORIES_PER_SERVING = 160;
+
+    // Declare variables
+    int cookiesEaten;
+    double servingsEaten;
+    double totalCalories;
+
+    // Welcome message
+    cout << "Welcome to the Oreo Calculator!" << endl << endl;
+
+    // Input
+    cout << "Enter the number of Oreos eaten: ";
+    cin >> cookiesEaten;
+
+    // Calculation
+    // Use static_cast to force floating point division
+    servingsEaten = static_cast<double>(cookiesEaten) / COOKIES_PER_SERVING;
+    totalCalories = servingsEaten * CALORIES_PER_SERVING;
+
+    // Output with formatting
+    cout << endl;
+    cout << fixed << setprecision(1); // Set to 1 decimal place
+    cout << cookiesEaten << " Oreos equals " << servingsEaten << " servings!" << endl;
+    cout << "You consumed " << totalCalories << " calories." << endl << endl;
+
+    // Goodbye message
+    cout << "Keep eating Oreos!" << endl;
+
+    return 0;
+}
